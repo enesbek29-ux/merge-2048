@@ -37,10 +37,15 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
           KEY_PATH="$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
-          printf '%s' "${{ secrets.ASC_KEY_P8 }}" > "$KEY_PATH"
+          printf '%s\n' "${{ secrets.ASC_KEY_P8 }}" | tr -d '\r' > "$KEY_PATH"
           echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+          # Boşluk/yeni satır kalıntılarını temizle
+          echo "KEY_ID=$(printf '%s' "$KEY_ID" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+          echo "ISSUER_ID=$(printf '%s' "$ISSUER_ID" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+          head -1 "$KEY_PATH" | grep -q "BEGIN PRIVATE KEY" || echo "::warning::.p8 içeriği BEGIN PRIVATE KEY ile başlamıyor"
       - name: Arşivle
         run: |
+          set +e
           xcodebuild archive \
             -project MERGE2048.xcodeproj \
             -scheme MERGE2048 \
@@ -52,11 +57,10 @@ jobs:
             -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
-            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
-            CODE_SIGN_STYLE=Automatic \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" > archive.log 2>&1
           status=$?
           grep -E "error:|\*\* ARCHIVE" archive.log | head -60
+          if [ $status -ne 0 ]; then echo "--- archive.log son satırlar ---"; tail -40 archive.log; fi
           exit $status
       - name: İmzala ve App Store Connect'e yükle
         run: |
