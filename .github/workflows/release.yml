@@ -83,6 +83,7 @@ jobs:
           </dict>
           </plist>
           PLIST
+          set +e
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/MERGE2048.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
@@ -93,6 +94,7 @@ jobs:
             -authenticationKeyIssuerID "$ISSUER_ID" > export.log 2>&1
           status=$?
           grep -E "error|Upload|EXPORT" export.log | head -60
+          if [ $status -ne 0 ]; then echo "--- export.log son satırlar ---"; tail -60 export.log; fi
           exit $status
       - name: Günlükleri sakla
         if: always()
