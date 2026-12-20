@@ -1,0 +1,326 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Best": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En İyi"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Chain ×%lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zincir ×%lld"
+          }
+        }
+      }
+    },
+    "Classic 2048": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic 2048"
+          }
+        }
+      }
+    },
+    "Connect 2248": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect 2248"
+          }
+        }
+      }
+    },
+    "Connect matching numbers": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı sayıları birbirine bağla"
+          }
+        }
+      }
+    },
+    "Continue Game": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyuna Devam Et"
+          }
+        }
+      }
+    },
+    "Drag across matching neighbouring tiles to merge them.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı değerli komşu taşların üzerinden sürükleyerek birleştir."
+          }
+        }
+      }
+    },
+    "Drag across matching numbers to merge them.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı sayıların üzerinden sürükleyerek birleştir."
+          }
+        }
+      }
+    },
+    "Game board": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun tahtası"
+          }
+        }
+      }
+    },
+    "Keep Playing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynamaya Devam Et"
+          }
+        }
+      }
+    },
+    "Main Menu": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana Menü"
+          }
+        }
+      }
+    },
+    "Menu": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü"
+          }
+        }
+      }
+    },
+    "Merge. Think. Reach Higher.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birleştir. Düşün. Daha Yükseğe Ulaş."
+          }
+        }
+      }
+    },
+    "New Game": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Oyun"
+          }
+        }
+      }
+    },
+    "New best score!": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni en iyi skor!"
+          }
+        }
+      }
+    },
+    "No moves left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hamle kalmadı"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklat"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam Et"
+          }
+        }
+      }
+    },
+    "Score": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skor"
+          }
+        }
+      }
+    },
+    "Start a new game?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni oyun başlatılsın mı?"
+          }
+        }
+      }
+    },
+    "Swipe down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağı kaydır"
+          }
+        }
+      }
+    },
+    "Swipe left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sola kaydır"
+          }
+        }
+      }
+    },
+    "Swipe right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağa kaydır"
+          }
+        }
+      }
+    },
+    "Swipe to slide and merge tiles.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taşları kaydırıp birleştir."
+          }
+        }
+      }
+    },
+    "Swipe up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yukarı kaydır"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Al"
+          }
+        }
+      }
+    },
+    "Undo Last Move": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Hamleyi Geri Al"
+          }
+        }
+      }
+    },
+    "Use the actions to move tiles.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taşları hareket ettirmek için eylemleri kullan."
+          }
+        }
+      }
+    },
+    "You reached 2048!": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2048'e ulaştın!"
+          }
+        }
+      }
+    },
+    "Your current game will be saved to statistics and a new one will start.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mevcut oyunun istatistiklere kaydedilecek ve yeni bir oyun başlayacak."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
