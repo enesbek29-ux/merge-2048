@@ -40,12 +40,12 @@ MERGE2048UITests/     Uçtan uca duman testleri
 
 ## Aşama durumu
 
-Linux'ta çalışan testler: 61 motor, çekirdek ve kayıt testi + 23 ViewModel ve dokunma testi (toplam 84).
+Linux'ta çalışan testler: 85 motor, çekirdek ve kayıt testi + 35 ViewModel ve dokunma testi (toplam 120). Her push'ta GitHub Actions bunları macOS'ta ve uygulamayı iOS Simulator'da UI testleriyle birlikte çalıştırır.
 
 | Aşama | Durum |
 | --- | --- |
-| 1 – Altyapı + Classic 2048 | Kod tamam, Linux'ta testler geçti; Xcode'da derleme ve UI testleri bekleniyor |
-| 2 – Connect 2248 | Kod tamam, Linux'ta testler geçti; Xcode'da derleme ve UI testleri bekleniyor |
-| 3 – Drop Mode | Başlamadı |
+| 1 – Altyapı + Classic 2048 | Tamam; iOS Simulator'da derlendi, UI testi geçti |
+| 2 – Connect 2248 | Tamam; iOS Simulator'da derlendi, UI testi geçti |
+| 3 – Drop Mode | Kod tamam (saf Swift fizik motoru), Linux'ta testler geçti |
 | 4 – Ana uygulama entegrasyonu | Başlamadı |
 | 5 – Son düzenlemeler | Başlamadı |

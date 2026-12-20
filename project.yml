@@ -30,6 +30,8 @@ targets:
         product: ConnectFeature
       - package: MergeKit
         product: MergeCore
+      - package: MergeKit
+        product: DropFeature
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.merge2048.app

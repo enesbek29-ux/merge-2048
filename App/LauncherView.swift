@@ -1,5 +1,6 @@
 import ClassicFeature
 import ConnectFeature
+import DropFeature
 import DesignSystem
 import MergeCore
 import SwiftUI
@@ -17,11 +18,13 @@ struct LauncherView: View {
     enum ActiveGame: Identifiable {
         case classic(ClassicViewModel)
         case connect(ConnectViewModel)
+        case drop(DropViewModel)
 
         var id: ObjectIdentifier {
             switch self {
             case .classic(let model): ObjectIdentifier(model)
             case .connect(let model): ObjectIdentifier(model)
+            case .drop(let model): ObjectIdentifier(model)
             }
         }
     }
@@ -63,6 +66,16 @@ struct LauncherView: View {
                         onContinue: { open(.connect, newGame: false) },
                         onNewGame: { open(.connect, newGame: true) }
                     )
+                    ModeCard(
+                        title: "Drop Mode",
+                        subtitle: "Drop numbered blocks and merge matching ones.",
+                        systemImage: "circle.bottomhalf.filled",
+                        best: bestScores[.drop] ?? 0,
+                        hasSave: savedGames.contains(.drop),
+                        identifier: "drop",
+                        onContinue: { open(.drop, newGame: false) },
+                        onNewGame: { open(.drop, newGame: true) }
+                    )
                 }
                 .frame(maxWidth: 420)
                 .padding(.horizontal, Spacing.l)
@@ -77,6 +90,8 @@ struct LauncherView: View {
                 ClassicGameView(model: model) { activeGame = nil }
             case .connect(let model):
                 ConnectGameView(model: model) { activeGame = nil }
+            case .drop(let model):
+                DropGameView(model: model) { activeGame = nil }
             }
         }
     }
@@ -93,7 +108,9 @@ struct LauncherView: View {
             if restartFirst { model.restart() }
             activeGame = .connect(model)
         case .drop:
-            break   // Aşama 3
+            let model = DropViewModel(store: environment.snapshots, records: environment.records)
+            if restartFirst { model.restart() }
+            activeGame = .drop(model)
         }
     }
 
@@ -101,10 +118,12 @@ struct LauncherView: View {
         var saved: Set<GameID> = []
         if ClassicViewModel.hasSavedGame(in: environment.snapshots) { saved.insert(.classic) }
         if ConnectViewModel.hasSavedGame(in: environment.snapshots) { saved.insert(.connect) }
+        if DropViewModel.hasSavedGame(in: environment.snapshots) { saved.insert(.drop) }
         savedGames = saved
         bestScores = [
             .classic: environment.records.summary(for: .classic).bestScore,
             .connect: environment.records.summary(for: .connect).bestScore,
+            .drop: environment.records.summary(for: .drop).bestScore,
         ]
     }
 }

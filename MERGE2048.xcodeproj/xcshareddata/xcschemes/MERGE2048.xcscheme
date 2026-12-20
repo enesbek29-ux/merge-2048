@@ -98,6 +98,26 @@
                ReferencedContainer = "container:MERGE2048.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DropEngineTests"
+               BuildableName = "DropEngineTests"
+               BlueprintName = "DropEngineTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DropFeatureTests"
+               BuildableName = "DropFeatureTests"
+               BlueprintName = "DropFeatureTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

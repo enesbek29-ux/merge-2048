@@ -12,6 +12,7 @@
 		AA0000000000000000000016 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000013 /* Persistence */; };
 		AA0000000000000000000025 /* ConnectFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000024 /* ConnectFeature */; };
 		AA0000000000000000000027 /* MergeCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000026 /* MergeCore */; };
+		AA0000000000000000000029 /* DropFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000028 /* DropFeature */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +54,7 @@
 				AA0000000000000000000016 /* Persistence in Frameworks */,
 				AA0000000000000000000025 /* ConnectFeature in Frameworks */,
 				AA0000000000000000000027 /* MergeCore in Frameworks */,
+				AA0000000000000000000029 /* DropFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -118,6 +120,7 @@
 				AA0000000000000000000013 /* Persistence */,
 				AA0000000000000000000024 /* ConnectFeature */,
 				AA0000000000000000000026 /* MergeCore */,
+				AA0000000000000000000028 /* DropFeature */,
 			);
 			productName = MERGE2048;
 			productReference = AA0000000000000000000006 /* MERGE2048.app */;
@@ -453,6 +456,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
 			productName = MergeCore;
+		};
+		AA0000000000000000000028 /* DropFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
+			productName = DropFeature;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

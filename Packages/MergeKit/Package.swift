@@ -23,6 +23,7 @@ var products: [Product] = [
     .library(name: "MergeCore", targets: ["MergeCore"]),
     .library(name: "ClassicEngine", targets: ["ClassicEngine"]),
     .library(name: "ConnectEngine", targets: ["ConnectEngine"]),
+    .library(name: "DropEngine", targets: ["DropEngine"]),
     .library(name: "Persistence", targets: ["Persistence"]),
 ]
 
@@ -30,11 +31,13 @@ var targets: [Target] = [
     .target(name: "MergeCore", swiftSettings: swiftSettings),
     .target(name: "ClassicEngine", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
     .target(name: "ConnectEngine", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
+    .target(name: "DropEngine", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
     .target(name: "Persistence", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
 
     .testTarget(name: "MergeCoreTests", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
     .testTarget(name: "ClassicEngineTests", dependencies: ["ClassicEngine"], swiftSettings: swiftSettings),
     .testTarget(name: "ConnectEngineTests", dependencies: ["ConnectEngine"], swiftSettings: swiftSettings),
+    .testTarget(name: "DropEngineTests", dependencies: ["DropEngine"], swiftSettings: swiftSettings),
     .testTarget(name: "PersistenceTests", dependencies: ["Persistence"], swiftSettings: swiftSettings),
 ]
 
@@ -46,6 +49,7 @@ products += [
     .library(name: "GameShell", targets: ["GameShell"]),
     .library(name: "ClassicFeature", targets: ["ClassicFeature"]),
     .library(name: "ConnectFeature", targets: ["ConnectFeature"]),
+    .library(name: "DropFeature", targets: ["DropFeature"]),
 ]
 
 targets += [
@@ -63,6 +67,16 @@ targets += [
     .target(
         name: "ConnectFeature",
         dependencies: ["ConnectEngine", "GameShell", "DesignSystem", "Persistence", "MergeCore"],
+        swiftSettings: swiftSettings
+    ),
+    .target(
+        name: "DropFeature",
+        dependencies: ["DropEngine", "GameShell", "DesignSystem", "Persistence", "MergeCore"],
+        swiftSettings: swiftSettings
+    ),
+    .testTarget(
+        name: "DropFeatureTests",
+        dependencies: ["DropFeature", "DropEngine", "Persistence"],
         swiftSettings: swiftSettings
     ),
     .testTarget(

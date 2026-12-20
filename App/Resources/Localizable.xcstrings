@@ -91,6 +91,26 @@
         }
       }
     },
+    "Drop Mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop Modu"
+          }
+        }
+      }
+    },
+    "Drop numbered blocks and merge matching ones.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayılı blokları bırak, aynı olanları birleştir."
+          }
+        }
+      }
+    },
     "Game board": {
       "localizations": {
         "tr": {
@@ -157,6 +177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni en iyi skor!"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki"
           }
         }
       }
@@ -267,6 +297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yukarı kaydır"
+          }
+        }
+      }
+    },
+    "Swipe up or down to aim, double-tap to drop the block.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nişan almak için yukarı veya aşağı kaydır, bloğu bırakmak için iki kez dokun."
           }
         }
       }
