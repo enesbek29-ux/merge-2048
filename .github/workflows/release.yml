@@ -34,10 +34,16 @@ jobs:
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
       - name: API anahtarını yerleştir
+        env:
+          P8_RAW: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
           KEY_PATH="$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
-          printf '%s\n' "${{ secrets.ASC_KEY_P8 }}" | tr -d '\r' > "$KEY_PATH"
+          # Yapıştırırken satır sonları bozulmuş olabilir: gövdeyi ayıklayıp PEM'i yeniden kur
+          BODY=$(printf '%s' "$P8_RAW" | sed -e 's/-----BEGIN PRIVATE KEY-----//' -e 's/-----END PRIVATE KEY-----//' | tr -d '[:space:]')
+          { echo "-----BEGIN PRIVATE KEY-----"; printf '%s' "$BODY" | fold -w 64; echo; echo "-----END PRIVATE KEY-----"; } > "$KEY_PATH"
+          echo "Anahtar gövdesi: ${#BODY} karakter, $(wc -l < "$KEY_PATH") satır"
+          printf '%s' "$BODY" | base64 -D > /dev/null 2>&1 && echo "base64 geçerli" || echo "::warning::.p8 gövdesi geçerli base64 değil"
           echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
           # Boşluk/yeni satır kalıntılarını temizle
           echo "KEY_ID=$(printf '%s' "$KEY_ID" | tr -d '[:space:]')" >> "$GITHUB_ENV"
