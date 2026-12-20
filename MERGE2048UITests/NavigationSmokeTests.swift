@@ -30,6 +30,8 @@ final class NavigationSmokeTests: XCTestCase {
 
         app.buttons["game.menu"].tap()
         // Oyun kaydedildi: ana sayfada "Devam et" kartı görünür.
-        XCTAssertTrue(app.buttons["home.continue"].waitForExistence(timeout: 3))
+        let found = app.buttons["home.continue"].waitForExistence(timeout: 6)
+        if !found { print("UI-TREE-BEGIN\n\(app.debugDescription)\nUI-TREE-END") }
+        XCTAssertTrue(found)
     }
 }

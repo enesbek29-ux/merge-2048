@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -63,6 +66,70 @@ jobs:
           grep -E "error:|Test Suite .*(passed|failed)|Test Case .*failed|\*\* (BUILD|TEST)" xcodebuild.log | head -200
           tail -40 xcodebuild.log
           exit $status
+      - name: iPad ekran görüntüleri
+        if: always()
+        run: |
+          set +e
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          for runtime in sorted((k for k in data if "iOS" in k), reverse=True):
+              for d in data[runtime]:
+                  if d["name"].startswith("iPad") and d.get("isAvailable", True):
+                      print(d["udid"]); sys.exit(0)
+          sys.exit(1)')
+          if [ -z "$UDID" ]; then echo "iPad simülatörü yok"; exit 0; fi
+          xcodebuild test \
+            -project MERGE2048.xcodeproj \
+            -scheme MERGE2048 \
+            -destination "id=$UDID" \
+            -only-testing:MERGE2048UITests/ScreenshotTests \
+            -resultBundlePath iPadScreens.xcresult \
+            CODE_SIGNING_ALLOWED=NO > ipad.log 2>&1
+          grep -E "error:|\*\* (BUILD|TEST)" ipad.log | head -40
+          exit 0
+      - name: Ekran görüntülerini çıkar
+        if: always()
+        run: |
+          mkdir -p screenshots
+          for bundle in TestResults.xcresult:iphone iPadScreens.xcresult:ipad; do
+            path=${bundle%%:*}; device=${bundle##*:}
+            [ -d "$path" ] || continue
+            out="raw-$device"
+            xcrun xcresulttool export attachments --path "$path" --output-path "$out" || continue
+            python3 - "$out" "$device" <<'PY'
+          import json, os, shutil, sys
+          out, device = sys.argv[1], sys.argv[2]
+          manifest = json.load(open(os.path.join(out, "manifest.json")))
+          for test in manifest:
+              for item in test.get("attachments", []):
+                  name = item.get("suggestedHumanReadableName", item["exportedFileName"])
+                  base = name.split("_")[0]
+                  shutil.copy(os.path.join(out, item["exportedFileName"]), f"screenshots/{device}-{base}.png")
+          PY
+          done
+          ls -la screenshots
+      - name: Ekran görüntülerini ci-screenshots dalına yaz
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          [ -n "$(ls screenshots 2>/dev/null)" ] || exit 0
+          grep -A400 "UI-TREE-BEGIN" xcodebuild.log | head -400 > screenshots/ui-tree.txt || true
+          cd screenshots
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b ci-screenshots
+          echo "${{ github.sha }}" > COMMIT.txt
+          git add -A
+          git commit -qm "Ekran görüntüleri: ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screenshots
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
       - name: Sonuçları sakla
         if: always()
         uses: actions/upload-artifact@v4
