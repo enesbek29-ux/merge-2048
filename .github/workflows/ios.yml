@@ -79,6 +79,9 @@ jobs:
                       print(d["udid"]); sys.exit(0)
           sys.exit(1)')
           if [ -z "$UDID" ]; then echo "iPad simülatörü yok"; exit 0; fi
+          # İlk açılışta zaman aşımı olmaması için simülatörü önceden başlat.
+          xcrun simctl boot "$UDID" 2>/dev/null
+          xcrun simctl bootstatus "$UDID" -b
           xcodebuild test \
             -project MERGE2048.xcodeproj \
             -scheme MERGE2048 \
@@ -105,6 +108,8 @@ jobs:
               for item in test.get("attachments", []):
                   name = item.get("suggestedHumanReadableName", item["exportedFileName"])
                   base = name.split("_")[0]
+                  if not base[:2].isdigit():
+                      continue   # yalnızca ScreenshotTests görüntüleri
                   shutil.copy(os.path.join(out, item["exportedFileName"]), f"screenshots/{device}-{base}.png")
           PY
           done

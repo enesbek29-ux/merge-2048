@@ -13,6 +13,9 @@ struct DropBoardView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let danger = Color(hex: 0xF43F5E)
+    /// Bloklar köşelere kadar yuvarlanabildiği için köşe yarıçapı küçük tutulur;
+    /// büyük yarıçap köşedeki blokları keserdi.
+    private static let cornerRadius: CGFloat = 10
 
     /// Bir karede çizilecek her şey. Değerler `body` içinde okunur ki SwiftUI'nin
     /// gözlem takibi her fizik karesinde tuvali yeniden çizdirsin.
@@ -47,10 +50,10 @@ struct DropBoardView: View {
             currentRadius: model.currentRadius
         )
         ZStack {
-            RoundedRectangle(cornerRadius: Radius.board, style: .continuous)
+            RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
                 .fill(MergeColor.board)
                 .overlay(
-                    RoundedRectangle(cornerRadius: Radius.board, style: .continuous)
+                    RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
                         .strokeBorder(MergeColor.hairline)
                 )
                 .shadow(color: .black.opacity(0.35), radius: 24, y: 10)
@@ -65,7 +68,7 @@ struct DropBoardView: View {
                     drawPulses(frame, in: &context)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: Radius.board, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous))
         }
         .frame(width: geometry.size.width, height: geometry.size.height)
         .contentShape(Rectangle())

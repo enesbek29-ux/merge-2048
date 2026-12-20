@@ -19,7 +19,9 @@ private struct AchievementBannerModifier: ViewModifier {
                 BannerView(id: id)
                     .id(id)
                     .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
-                    .onTapGesture { dismiss() }
+                    // Bildirim oyunun üst çubuğunun üstünde durur; dokunuşları engellememeli
+                    // (ör. Menü ve Duraklat düğmeleri). Kısa süre sonra kendiliğinden kapanır.
+                    .allowsHitTesting(false)
                     .task(id: id) {
                         try? await Task.sleep(for: .seconds(2.6))
                         guard !Task.isCancelled else { return }
