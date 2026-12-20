@@ -8,7 +8,7 @@ Mimari: [MERGE 2048 – Teknik Mimari Dokümanı](https://claude.ai/artifact/JBN
 
 1. `MERGE2048.xcodeproj` dosyasını Xcode ile aç (Xcode 16 veya üstü).
 2. **Signing & Capabilities** sekmesinde kendi Team'ini seç ve gerekiyorsa
-   Bundle Identifier'ı değiştir (varsayılan: `com.merge2048.app`).
+   Bundle Identifier'ı değiştir (varsayılan: `com.enesbekci.merge2048`).
 3. `MERGE2048` şemasını seç, bir iPhone simülatörü seç ve **Run** (⌘R).
 4. Tüm testler için **Test** (⌘U). Şema paket testlerini ve UI testlerini birlikte çalıştırır.
 

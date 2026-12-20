@@ -4,7 +4,7 @@
 | Alan | Değer |
 | --- | --- |
 | Uygulama adı | MERGE 2048 |
-| Bundle ID | `com.merge2048.app` (Apple Developer hesabında kendi alan adınla değiştir, ör. `com.enesbekci.merge2048`) |
+| Bundle ID | `com.enesbekci.merge2048` (Apple Developer hesabında kendi alan adınla değiştir, ör. `com.enesbekci.merge2048`) |
 | Kategori | Oyunlar → Bulmaca (ikincil: Oyunlar → Masa Oyunu) |
 | Yaş sınırı | 4+ (şiddet, reklam, satın alma, kullanıcı içeriği yok) |
 | Fiyat | Ücretsiz veya tek seferlik ücret (uygulama içi satın alma yok) |

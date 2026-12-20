@@ -44,7 +44,7 @@ targets:
         product: DropFeature
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.merge2048.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.enesbekci.merge2048
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/Info.plist
@@ -66,6 +66,6 @@ targets:
       - target: MERGE2048
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.merge2048.app.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.enesbekci.merge2048.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: MERGE2048
