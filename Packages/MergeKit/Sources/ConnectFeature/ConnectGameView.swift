@@ -78,7 +78,6 @@ public struct ConnectGameView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { model.enterBackground() }
         }
-        .preferredColorScheme(.dark)
     }
 
     @ViewBuilder

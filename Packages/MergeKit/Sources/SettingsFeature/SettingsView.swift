@@ -51,6 +51,7 @@ public struct SettingsView: View {
 
                 Section {
                     Picker(selection: $settings.theme) {
+                        Text("Warm").tag(AppTheme.warm)
                         Text("Dark").tag(AppTheme.dark)
                         Text("Midnight (OLED)").tag(AppTheme.midnight)
                     } label: {

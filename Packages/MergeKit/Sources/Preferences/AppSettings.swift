@@ -15,12 +15,16 @@ public enum AppLanguage: String, CaseIterable, Codable, Sendable, Identifiable {
     }
 }
 
-/// Görünüm teması. Uygulama her zaman koyu; `midnight` OLED ekranlar için saf siyah zemin kullanır.
+/// Görünüm teması. `warm` krem zeminli açık tema (varsayılan); `dark` koyu lacivert;
+/// `midnight` OLED ekranlar için saf siyah zeminli koyu tema.
 public enum AppTheme: String, CaseIterable, Codable, Sendable, Identifiable {
+    case warm
     case dark
     case midnight
 
     public var id: String { rawValue }
+
+    public var isDark: Bool { self != .warm }
 }
 
 /// Kullanıcı ayarları (UserDefaults'ta saklanır, cihazdan çıkmaz).
@@ -62,7 +66,7 @@ public final class AppSettings {
         self.defaults = defaults
         soundEnabled = defaults.object(forKey: Key.sound) as? Bool ?? true
         hapticsEnabled = defaults.object(forKey: Key.haptics) as? Bool ?? true
-        theme = defaults.string(forKey: Key.theme).flatMap(AppTheme.init(rawValue:)) ?? .dark
+        theme = defaults.string(forKey: Key.theme).flatMap(AppTheme.init(rawValue:)) ?? .warm
         language = defaults.string(forKey: Key.language).flatMap(AppLanguage.init(rawValue:)) ?? .system
         lastPlayedGame = defaults.string(forKey: Key.lastPlayed)
     }

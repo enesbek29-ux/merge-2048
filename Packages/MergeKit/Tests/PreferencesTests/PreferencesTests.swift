@@ -10,12 +10,13 @@ struct AppSettingsTests {
         return UserDefaults(suiteName: name)!
     }
 
-    @Test("Varsayılanlar: ses ve titreşim açık, koyu tema, sistem dili")
+    @Test("Varsayılanlar: ses ve titreşim açık, sıcak tema, sistem dili")
     func defaultsValues() {
         let settings = AppSettings(defaults: defaults())
         #expect(settings.soundEnabled)
         #expect(settings.hapticsEnabled)
-        #expect(settings.theme == .dark)
+        #expect(settings.theme == .warm)
+        #expect(!AppTheme.warm.isDark && AppTheme.midnight.isDark)
         #expect(settings.language == .system)
         #expect(settings.lastPlayedGame == nil)
     }

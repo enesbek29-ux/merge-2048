@@ -106,12 +106,12 @@ public struct PrimaryButton: View {
                 Text(title)
             }
             .font(MergeFont.headline)
-            .foregroundStyle(MergeColor.textPrimary)
+            .foregroundStyle(style == .filled ? MergeColor.onAccent : MergeColor.textPrimary)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background {
                 RoundedRectangle(cornerRadius: Radius.button, style: .continuous)
                     .fill(style == .filled
-                          ? AnyShapeStyle(LinearGradient(colors: [MergeColor.accent, Color(hex: 0x6D3FE0)], startPoint: .top, endPoint: .bottom))
+                          ? AnyShapeStyle(LinearGradient(colors: [MergeColor.accent, Color.adaptive(light: 0xC4532D, dark: 0x6D3FE0)], startPoint: .top, endPoint: .bottom))
                           : AnyShapeStyle(MergeColor.surface))
             }
             .overlay(
@@ -143,7 +143,7 @@ public struct ModalCard<Content: View>: View {
             RoundedRectangle(cornerRadius: 26, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.08))
         )
-        .shadow(color: .black.opacity(0.45), radius: 30, y: 12)
+        .shadow(color: MergeColor.shadow, radius: 30, y: 12)
         .padding(Spacing.l)
     }
 }
@@ -154,7 +154,6 @@ public extension View {
         #if os(iOS)
         self
             .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
         #else
         self
         #endif

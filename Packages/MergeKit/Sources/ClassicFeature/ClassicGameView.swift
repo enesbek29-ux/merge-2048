@@ -86,7 +86,6 @@ public struct ClassicGameView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { model.enterBackground() }
         }
-        .preferredColorScheme(.dark)
     }
 
     // MARK: - Parçalar

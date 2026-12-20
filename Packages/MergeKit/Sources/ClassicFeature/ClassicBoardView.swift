@@ -19,7 +19,7 @@ struct ClassicBoardView: View {
                     RoundedRectangle(cornerRadius: Radius.board, style: .continuous)
                         .strokeBorder(MergeColor.hairline)
                 )
-                .shadow(color: .black.opacity(0.35), radius: 24, y: 10)
+                .shadow(color: MergeColor.shadow, radius: 24, y: 10)
 
             ForEach(0..<(count * count), id: \.self) { index in
                 RoundedRectangle(cornerRadius: cell * 0.16, style: .continuous)

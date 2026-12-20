@@ -99,7 +99,6 @@ public struct DropGameView: View {
                 model.stopClock()
             }
         }
-        .preferredColorScheme(.dark)
     }
 
     @ViewBuilder

@@ -99,6 +99,6 @@ private struct ThemeModifier: ViewModifier {
         content
             .environment(\.mergeBackgroundStyle, settings.theme == .midnight ? .midnight : .standard)
             .environment(\.locale, settings.language.localeIdentifier.map(Locale.init(identifier:)) ?? .autoupdatingCurrent)
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(settings.theme.isDark ? .dark : .light)
     }
 }

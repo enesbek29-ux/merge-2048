@@ -178,7 +178,7 @@ private struct ContinueCard: View {
                 Spacer()
                 Image(systemName: "play.fill")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(MergeColor.textPrimary)
+                    .foregroundStyle(MergeColor.onAccent)
                     .frame(width: 40, height: 40)
                     .background(MergeColor.accent, in: Circle())
             }

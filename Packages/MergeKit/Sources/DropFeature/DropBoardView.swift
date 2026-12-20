@@ -56,7 +56,7 @@ struct DropBoardView: View {
                     RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
                         .strokeBorder(MergeColor.hairline)
                 )
-                .shadow(color: .black.opacity(0.35), radius: 24, y: 10)
+                .shadow(color: MergeColor.shadow, radius: 24, y: 10)
 
             Canvas(rendersAsynchronously: false) { context, _ in
                 drawDangerLine(frame, in: &context)

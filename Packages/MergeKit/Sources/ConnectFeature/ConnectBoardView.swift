@@ -28,7 +28,7 @@ struct ConnectBoardView: View {
                     RoundedRectangle(cornerRadius: Radius.board, style: .continuous)
                         .strokeBorder(MergeColor.hairline)
                 )
-                .shadow(color: .black.opacity(0.35), radius: 24, y: 10)
+                .shadow(color: MergeColor.shadow, radius: 24, y: 10)
 
             ForEach(model.tiles) { tile in
                 let selected = model.isSelected(tile.cell) && !tile.isConsumed
