@@ -11,6 +11,10 @@ final class ScreenshotTests: XCTestCase {
     func testCaptureScreens() {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-reset-data"]
+        // App Store görüntüleri için dil: TEST_RUNNER_SCREENSHOT_LANG=tr ile Türkçe.
+        if let language = ProcessInfo.processInfo.environment["SCREENSHOT_LANG"], !language.isEmpty {
+            app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        }
         app.launch()
 
         // Classic: birkaç hamle.

@@ -1,0 +1,74 @@
+name: App Store ekran görüntüleri
+
+# Elle başlatılır. 6.9" iPhone ve 13" iPad simülatörlerinde, İngilizce ve Türkçe,
+# App Store'un istediği boyutlarda görüntü alır ve "appstore-screenshots" dalına yazar.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: En yeni Xcode'u seç
+        run: |
+          XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+      - name: Görüntüleri al
+        run: |
+          mkdir -p out
+          pick() {
+            xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          want = sys.argv[1].split("|")
+          data = json.load(sys.stdin)["devices"]
+          for runtime in sorted((k for k in data if "iOS" in k), reverse=True):
+              for d in data[runtime]:
+                  if any(w in d["name"] for w in want):
+                      print(d["udid"] + "|" + d["name"]); sys.exit(0)
+          sys.exit(1)' "$1"
+          }
+          for spec in "iphone:Pro Max" "ipad:iPad Pro 13|iPad Pro (12.9"; do
+            kind=${spec%%:*}; want=${spec#*:}
+            found=$(pick "$want") || { echo "Simülatör yok: $want"; continue; }
+            udid=${found%%|*}; echo "$kind → ${found#*|}"
+            xcrun simctl boot "$udid" 2>/dev/null
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+            for lang in en tr; do
+              rm -rf "r.xcresult" raw
+              TEST_RUNNER_SCREENSHOT_LANG=$lang xcodebuild test \
+                -project MERGE2048.xcodeproj -scheme MERGE2048 \
+                -destination "id=$udid" \
+                -only-testing:MERGE2048UITests/ScreenshotTests \
+                -resultBundlePath r.xcresult CODE_SIGNING_ALLOWED=NO > "log-$kind-$lang.txt" 2>&1
+              grep -E "error:|\*\* TEST" "log-$kind-$lang.txt" | head -20
+              xcrun xcresulttool export attachments --path r.xcresult --output-path raw || continue
+              python3 - "$kind" "$lang" <<'PY'
+          import json, os, shutil, sys
+          kind, lang = sys.argv[1], sys.argv[2]
+          for test in json.load(open("raw/manifest.json")):
+              for item in test.get("attachments", []):
+                  base = item.get("suggestedHumanReadableName", "").split("_")[0]
+                  if base[:2].isdigit():
+                      os.makedirs(f"out/{lang}/{kind}", exist_ok=True)
+                      shutil.copy(os.path.join("raw", item["exportedFileName"]), f"out/{lang}/{kind}/{base}.png")
+          PY
+            done
+          done
+          find out -name "*.png" | sort
+      - name: appstore-screenshots dalına yaz
+        run: |
+          cd out
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b appstore-screenshots
+          echo "${{ github.sha }}" > COMMIT.txt
+          git add -A
+          git commit -qm "App Store ekran görüntüleri"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" appstore-screenshots
