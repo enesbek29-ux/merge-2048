@@ -12,10 +12,9 @@ final class ScreenshotTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-reset-data"]
         app.launch()
-        let tabs = app.tabBars.buttons
 
         // Classic: birkaç hamle.
-        tabs.element(boundBy: 1).tap()
+        openTab(app, "Games", index: 1)
         app.buttons["launcher.classic.newGame"].tap()
         let classic = app.descendants(matching: .any)["classic.board"]
         XCTAssertTrue(classic.waitForExistence(timeout: 5))
@@ -52,15 +51,25 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["game.menu"].tap()
 
         capture(app, "02-games")
-        tabs.element(boundBy: 0).tap()
+        openTab(app, "Home", index: 0)
         sleep(1)
         capture(app, "01-home")
-        tabs.element(boundBy: 2).tap()
+        openTab(app, "Statistics", index: 2)
         sleep(1)
         capture(app, "07-statistics")
-        tabs.element(boundBy: 3).tap()
+        openTab(app, "Settings", index: 3)
         sleep(1)
         capture(app, "08-settings")
+    }
+
+    /// iPhone'da alt sekme çubuğu; iPadOS 18+'da üstte yüzen sekme çubuğu.
+    private func openTab(_ app: XCUIApplication, _ label: String, index: Int) {
+        let bar = app.tabBars.buttons
+        if bar.count > index {
+            bar.element(boundBy: index).tap()
+        } else {
+            app.buttons[label].firstMatch.tap()
+        }
     }
 
     private func capture(_ app: XCUIApplication, _ name: String) {
