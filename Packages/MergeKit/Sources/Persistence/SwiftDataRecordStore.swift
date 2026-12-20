@@ -147,6 +147,16 @@ public final class SwiftDataRecordStore: RecordStoring {
         return records.compactMap(\.value)
     }
 
+    public func removeAll() {
+        do {
+            try context.delete(model: GameRecord.self)
+            try context.delete(model: ModeSummary.self)
+        } catch {
+            assertionFailure("Kayıtlar silinemedi: \(error)")
+        }
+        save()
+    }
+
     private func fetchSummary(_ gameID: GameID) -> ModeSummary? {
         let raw = gameID.rawValue
         var descriptor = FetchDescriptor<ModeSummary>(predicate: #Predicate<ModeSummary> { $0.gameIDRaw == raw })

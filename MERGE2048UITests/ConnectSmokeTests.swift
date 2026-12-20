@@ -11,6 +11,7 @@ final class ConnectSmokeTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-reset-data"]
         app.launch()
+        app.tabBars.buttons.element(boundBy: 1).tap()   // Oyunlar sekmesi
 
         app.buttons["launcher.connect.newGame"].tap()
         let board = app.descendants(matching: .any)["connect.board"]

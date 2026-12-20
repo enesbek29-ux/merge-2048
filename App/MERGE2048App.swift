@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 
 @main
@@ -6,9 +7,9 @@ struct MERGE2048App: App {
 
     var body: some Scene {
         WindowGroup {
-            LauncherView()
+            RootView()
                 .environment(environment)
-                .preferredColorScheme(.dark)
+                .themed(by: environment.settings)
         }
     }
 }

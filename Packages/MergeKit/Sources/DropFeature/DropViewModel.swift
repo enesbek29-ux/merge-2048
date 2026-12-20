@@ -72,10 +72,11 @@ public final class DropViewModel: Identifiable {
     public init(
         store: SnapshotStore,
         records: any RecordStoring,
+        observers: [any GameEventObserver] = [],
         engine: DropEngine? = nil,
         now: @escaping () -> Date = Date.init
     ) {
-        let session = SessionCoordinator(gameID: Self.gameID, records: records)
+        let session = SessionCoordinator(gameID: Self.gameID, records: records, observers: observers)
         let loadedEngine: DropEngine
         let loadedStart: Date
         let loadedWin: Bool

@@ -60,10 +60,11 @@ public final class ClassicViewModel: Identifiable {
     public init(
         store: SnapshotStore,
         records: any RecordStoring,
+        observers: [any GameEventObserver] = [],
         engine: ClassicEngine? = nil,
         now: @escaping () -> Date = Date.init
     ) {
-        let session = SessionCoordinator(gameID: Self.gameID, records: records)
+        let session = SessionCoordinator(gameID: Self.gameID, records: records, observers: observers)
         let loadedEngine: ClassicEngine
         let loadedStart: Date
         let loadedWinAcknowledged: Bool

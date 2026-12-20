@@ -38,15 +38,34 @@ public extension Color {
     }
 }
 
+/// Zemin stili: standart koyu lacivert veya OLED ekranlar için saf siyah.
+public enum BackgroundStyle: Sendable {
+    case standard
+    case midnight
+}
+
+private struct BackgroundStyleKey: EnvironmentKey {
+    static let defaultValue = BackgroundStyle.standard
+}
+
+public extension EnvironmentValues {
+    var mergeBackgroundStyle: BackgroundStyle {
+        get { self[BackgroundStyleKey.self] }
+        set { self[BackgroundStyleKey.self] = newValue }
+    }
+}
+
 /// Uygulama genelindeki arka plan: hafif radyal gradient.
 public struct MergeBackground: View {
+    @Environment(\.mergeBackgroundStyle) private var style
+
     public init() {}
 
     public var body: some View {
         ZStack {
-            MergeColor.background
+            style == .midnight ? Color.black : MergeColor.background
             RadialGradient(
-                colors: [MergeColor.accent.opacity(0.18), .clear],
+                colors: [MergeColor.accent.opacity(style == .midnight ? 0.12 : 0.18), .clear],
                 center: .top,
                 startRadius: 0,
                 endRadius: 520

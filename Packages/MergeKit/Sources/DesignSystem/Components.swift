@@ -147,3 +147,16 @@ public struct ModalCard<Content: View>: View {
         .padding(Spacing.l)
     }
 }
+
+public extension View {
+    /// Sekme ekranlarındaki gezinme çubuğu: koyu zemin üzerinde saydam, büyük başlık.
+    func mergeNavigationChrome() -> some View {
+        #if os(iOS)
+        self
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+        #else
+        self
+        #endif
+    }
+}

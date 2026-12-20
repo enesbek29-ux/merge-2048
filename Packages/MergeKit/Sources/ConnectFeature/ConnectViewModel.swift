@@ -59,10 +59,11 @@ public final class ConnectViewModel: Identifiable {
     public init(
         store: SnapshotStore,
         records: any RecordStoring,
+        observers: [any GameEventObserver] = [],
         engine: ConnectEngine? = nil,
         now: @escaping () -> Date = Date.init
     ) {
-        let session = SessionCoordinator(gameID: Self.gameID, records: records)
+        let session = SessionCoordinator(gameID: Self.gameID, records: records, observers: observers)
         let loadedEngine: ConnectEngine
         let loadedStart: Date
         let loadedWin: Bool

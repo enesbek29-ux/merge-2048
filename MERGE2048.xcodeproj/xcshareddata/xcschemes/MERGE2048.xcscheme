@@ -118,6 +118,46 @@
                ReferencedContainer = "container:Packages/MergeKit">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ProgressionTests"
+               BuildableName = "ProgressionTests"
+               BlueprintName = "ProgressionTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "PreferencesTests"
+               BuildableName = "PreferencesTests"
+               BlueprintName = "PreferencesTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeedbackTests"
+               BuildableName = "FeedbackTests"
+               BlueprintName = "FeedbackTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "StatsFeatureTests"
+               BuildableName = "StatsFeatureTests"
+               BlueprintName = "StatsFeatureTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

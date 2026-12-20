@@ -31,6 +31,16 @@ targets:
       - package: MergeKit
         product: MergeCore
       - package: MergeKit
+        product: Feedback
+      - package: MergeKit
+        product: Preferences
+      - package: MergeKit
+        product: Progression
+      - package: MergeKit
+        product: SettingsFeature
+      - package: MergeKit
+        product: StatsFeature
+      - package: MergeKit
         product: DropFeature
     settings:
       base:

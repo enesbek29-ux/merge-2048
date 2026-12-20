@@ -11,6 +11,7 @@ final class ClassicSmokeTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-reset-data"]
         app.launch()
+        app.tabBars.buttons.element(boundBy: 1).tap()   // Oyunlar sekmesi
 
         app.buttons["launcher.classic.newGame"].tap()
         let board = app.descendants(matching: .any)["classic.board"]
@@ -32,6 +33,7 @@ final class ClassicSmokeTests: XCTestCase {
         app.terminate()
         app.launchArguments = ["-ui-testing"]
         app.launch()
+        app.tabBars.buttons.element(boundBy: 1).tap()   // Oyunlar sekmesi
 
         let continueButton = app.buttons["launcher.classic.continue"]
         XCTAssertTrue(continueButton.waitForExistence(timeout: 5))
@@ -44,6 +46,7 @@ final class ClassicSmokeTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-reset-data"]
         app.launch()
+        app.tabBars.buttons.element(boundBy: 1).tap()   // Oyunlar sekmesi
 
         app.buttons["launcher.classic.newGame"].tap()
         app.buttons["game.pause"].tap()

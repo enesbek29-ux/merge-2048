@@ -1,12 +1,162 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ / %@ points": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / %2$@ puan"
+          }
+        }
+      }
+    },
+    "%lld day streak": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld günlük seri"
+          }
+        }
+      }
+    },
+    "%lld of %lld unlocked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld açıldı"
+          }
+        }
+      }
+    },
+    "1024 Master": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1024 Ustası"
+          }
+        }
+      }
+    },
+    "2048 Master": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2048 Ustası"
+          }
+        }
+      }
+    },
+    "512 Club": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "512 Kulübü"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkında"
+          }
+        }
+      }
+    },
+    "Achievement Unlocked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarım Açıldı"
+          }
+        }
+      }
+    },
+    "Achievements": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarımlar"
+          }
+        }
+      }
+    },
+    "After every move a new 2 or 4 appears.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her hamleden sonra yeni bir 2 veya 4 gelir."
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
+          }
+        }
+      }
+    },
+    "Average Score": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama Skor"
+          }
+        }
+      }
+    },
     "Best": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "En İyi"
+          }
+        }
+      }
+    },
+    "Best Score": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En İyi Skor"
+          }
+        }
+      }
+    },
+    "Blocks with the same number merge when they touch, and merges can chain.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı sayıdaki bloklar değince birleşir; birleşmeler zincirleme olabilir."
           }
         }
       }
@@ -21,12 +171,32 @@
         }
       }
     },
+    "Chain Master": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zincir Ustası"
+          }
+        }
+      }
+    },
     "Chain ×%lld": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Zincir ×%lld"
+          }
+        }
+      }
+    },
+    "Classic": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic"
           }
         }
       }
@@ -41,12 +211,32 @@
         }
       }
     },
+    "Connect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        }
+      }
+    },
     "Connect 2248": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Connect 2248"
+          }
+        }
+      }
+    },
+    "Connect 6 tiles in Connect 2248 or chain 4 merges in Drop Mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect 2248'de 6 taş bağla ya da Drop Modu'nda 4 birleşmelik zincir yap."
           }
         }
       }
@@ -61,12 +251,72 @@
         }
       }
     },
+    "Continue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam Et"
+          }
+        }
+      }
+    },
     "Continue Game": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Oyuna Devam Et"
+          }
+        }
+      }
+    },
+    "Daily Goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük Hedef"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koyu"
+          }
+        }
+      }
+    },
+    "Data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veriler"
+          }
+        }
+      }
+    },
+    "Deletes game history, best scores, achievements and daily progress. Saved games are kept.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun geçmişini, en iyi skorları, başarımları ve günlük ilerlemeyi siler. Kayıtlı oyunlar korunur."
+          }
+        }
+      }
+    },
+    "Deleting the app removes all of its data.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı silmek tüm verilerini de siler."
           }
         }
       }
@@ -91,6 +341,46 @@
         }
       }
     },
+    "Drag across neighbouring tiles with the same number, in any of eight directions.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı sayıdaki komşu taşların üzerinden sekiz yönden herhangi birinde sürükle."
+          }
+        }
+      }
+    },
+    "Drag across the board to aim, lift your finger to drop the block.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nişan almak için tahtada sürükle, bloğu bırakmak için parmağını kaldır."
+          }
+        }
+      }
+    },
+    "Drop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop"
+          }
+        }
+      }
+    },
+    "Drop Legend": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop Efsanesi"
+          }
+        }
+      }
+    },
     "Drop Mode": {
       "localizations": {
         "tr": {
@@ -111,6 +401,46 @@
         }
       }
     },
+    "Each merge in a chain earns more points than the last.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zincirdeki her birleşme bir öncekinden daha çok puan kazandırır."
+          }
+        }
+      }
+    },
+    "Finish or restart a game and your statistics will appear here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir oyunu bitir ya da yeniden başlat; istatistiklerin burada görünecek."
+          }
+        }
+      }
+    },
+    "First Merge": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk Birleşme"
+          }
+        }
+      }
+    },
+    "Game": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun"
+          }
+        }
+      }
+    },
     "Game board": {
       "localizations": {
         "tr": {
@@ -121,12 +451,132 @@
         }
       }
     },
+    "Games": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyunlar"
+          }
+        }
+      }
+    },
+    "Games Played": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynanan Oyun"
+          }
+        }
+      }
+    },
+    "Haptics": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titreşim"
+          }
+        }
+      }
+    },
+    "Highest Tile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Yüksek Taş"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana Sayfa"
+          }
+        }
+      }
+    },
+    "How to Play": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl Oynanır"
+          }
+        }
+      }
+    },
     "Keep Playing": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Oynamaya Devam Et"
+          }
+        }
+      }
+    },
+    "Keep the stack below the dashed line: a block that stays above it too long ends the game.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yığını kesikli çizginin altında tut: çizginin üstünde uzun süre kalan blok oyunu bitirir."
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
+          }
+        }
+      }
+    },
+    "Locked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilitli"
+          }
+        }
+      }
+    },
+    "Longer chains give bonus points.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzun zincirler bonus puan verir."
+          }
+        }
+      }
+    },
+    "Longest Chain": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Uzun Zincir"
+          }
+        }
+      }
+    },
+    "MERGE 2048 works completely offline. It has no ads, no accounts, no analytics and no tracking.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MERGE 2048 tamamen çevrimdışı çalışır. Reklam, hesap, analiz ve takip yoktur."
           }
         }
       }
@@ -151,12 +601,42 @@
         }
       }
     },
+    "Merge two numbers in any mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir modda iki sayıyı birleştir."
+          }
+        }
+      }
+    },
     "Merge. Think. Reach Higher.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Birleştir. Düşün. Daha Yükseğe Ulaş."
+          }
+        }
+      }
+    },
+    "Midnight (OLED)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece Yarısı (OLED)"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod"
           }
         }
       }
@@ -191,12 +671,42 @@
         }
       }
     },
+    "No data collected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir veri toplanmaz"
+          }
+        }
+      }
+    },
+    "No games yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz oyun yok"
+          }
+        }
+      }
+    },
     "No moves left": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Hamle kalmadı"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
           }
         }
       }
@@ -221,6 +731,166 @@
         }
       }
     },
+    "Play Time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynama Süresi"
+          }
+        }
+      }
+    },
+    "Play a few more games to see your trend.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gidişatını görmek için birkaç oyun daha oyna."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "Quick Play": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı Oyna"
+          }
+        }
+      }
+    },
+    "Rate MERGE 2048": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MERGE 2048'i Değerlendir"
+          }
+        }
+      }
+    },
+    "Reach 2048 in any mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir modda 2048'e ulaş."
+          }
+        }
+      }
+    },
+    "Reach a 1024 block in Drop Mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop Modu'nda 1024'e ulaş."
+          }
+        }
+      }
+    },
+    "Reach a 1024 tile in any mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir modda 1024'e ulaş."
+          }
+        }
+      }
+    },
+    "Reach a 2048 block to win.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kazanmak için 2048'e ulaş."
+          }
+        }
+      }
+    },
+    "Reach a 512 tile in any mode.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herhangi bir modda 512'ye ulaş."
+          }
+        }
+      }
+    },
+    "Reach the 2048 tile to win. You can keep playing for a higher score.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kazanmak için 2048'e ulaş. Daha yüksek skor için oynamaya devam edebilirsin."
+          }
+        }
+      }
+    },
+    "Recent Games": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Oyunlar"
+          }
+        }
+      }
+    },
+    "Release to merge them: the result is double the number and appears on the last tile.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bırakınca birleşirler: sonuç sayının iki katıdır ve son taşta oluşur."
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırla"
+          }
+        }
+      }
+    },
+    "Reset Statistics": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistikleri Sıfırla"
+          }
+        }
+      }
+    },
+    "Reset all statistics?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm istatistikler sıfırlansın mı?"
+          }
+        }
+      }
+    },
     "Resume": {
       "localizations": {
         "tr": {
@@ -241,12 +911,62 @@
         }
       }
     },
+    "Send Feedback": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri Bildirim Gönder"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Sound Effects": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses Efektleri"
+          }
+        }
+      }
+    },
     "Start a new game?": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yeni oyun başlatılsın mı?"
+          }
+        }
+      }
+    },
+    "Statistics": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistikler"
+          }
+        }
+      }
+    },
+    "Statistics reset": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistikler sıfırlandı"
           }
         }
       }
@@ -311,6 +1031,96 @@
         }
       }
     },
+    "Swipe up, down, left or right to slide every tile.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm taşları kaydırmak için yukarı, aşağı, sola veya sağa kaydır."
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
+          }
+        }
+      }
+    },
+    "The game ends when no two matching tiles are next to each other.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yan yana aynı sayıda iki taş kalmadığında oyun biter."
+          }
+        }
+      }
+    },
+    "The game ends when the board is full and no move is possible.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahta dolduğunda ve hamle kalmadığında oyun biter."
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        }
+      }
+    },
+    "This cannot be undone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem geri alınamaz."
+          }
+        }
+      }
+    },
+    "Tiles above fall down and new tiles fill the board from the top.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üstteki taşlar aşağı düşer, yeni taşlar tahtayı yukarıdan doldurur."
+          }
+        }
+      }
+    },
+    "Total Merges": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam Birleşme"
+          }
+        }
+      }
+    },
+    "Two tiles with the same number merge into one when they touch.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı sayıdaki iki taş birbirine değince tek taşta birleşir."
+          }
+        }
+      }
+    },
     "Undo": {
       "localizations": {
         "tr": {
@@ -331,12 +1141,42 @@
         }
       }
     },
+    "Unlocked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
+        }
+      }
+    },
     "Use the actions to move tiles.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Taşları hareket ettirmek için eylemleri kullan."
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
+          }
+        }
+      }
+    },
+    "Wins": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kazanma"
           }
         }
       }
@@ -357,6 +1197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mevcut oyunun istatistiklere kaydedilecek ve yeni bir oyun başlayacak."
+          }
+        }
+      }
+    },
+    "Your games, scores, statistics and settings are stored only on this device. Nothing is sent anywhere.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyunların, skorların, istatistiklerin ve ayarların yalnızca bu cihazda saklanır. Hiçbir yere gönderilmez."
           }
         }
       }

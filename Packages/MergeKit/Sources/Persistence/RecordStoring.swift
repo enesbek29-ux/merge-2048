@@ -57,6 +57,8 @@ public protocol RecordStoring: AnyObject {
     /// Oyun sürerken best skoru güncel tutmak için (oyun bitmeden).
     func updateBestScoreIfHigher(_ score: Int, for gameID: GameID)
     func recentGames(limit: Int, gameID: GameID?) -> [GameSummary]
+    /// Tüm oyun kayıtlarını ve özetleri siler (Ayarlar → İstatistikleri sıfırla).
+    func removeAll()
 }
 
 /// Bellekte çalışan depo; testler ve SwiftUI önizlemeleri için.
@@ -88,5 +90,10 @@ public final class InMemoryRecordStore: RecordStoring {
     public func recentGames(limit: Int, gameID: GameID?) -> [GameSummary] {
         let filtered = gameID.map { id in games.filter { $0.gameID == id } } ?? games
         return Array(filtered.sorted { $0.endedAt > $1.endedAt }.prefix(limit))
+    }
+
+    public func removeAll() {
+        games = []
+        summaries = [:]
     }
 }

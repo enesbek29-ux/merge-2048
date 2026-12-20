@@ -13,6 +13,11 @@
 		AA0000000000000000000025 /* ConnectFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000024 /* ConnectFeature */; };
 		AA0000000000000000000027 /* MergeCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000026 /* MergeCore */; };
 		AA0000000000000000000029 /* DropFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000028 /* DropFeature */; };
+		AA000000000000000000002B /* StatsFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000000002A /* StatsFeature */; };
+		AA000000000000000000002D /* SettingsFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000000002C /* SettingsFeature */; };
+		AA000000000000000000002F /* Progression in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000000002E /* Progression */; };
+		AA0000000000000000000031 /* Preferences in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000030 /* Preferences */; };
+		AA0000000000000000000033 /* Feedback in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000032 /* Feedback */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,6 +59,11 @@
 				AA0000000000000000000016 /* Persistence in Frameworks */,
 				AA0000000000000000000025 /* ConnectFeature in Frameworks */,
 				AA0000000000000000000027 /* MergeCore in Frameworks */,
+				AA0000000000000000000033 /* Feedback in Frameworks */,
+				AA0000000000000000000031 /* Preferences in Frameworks */,
+				AA000000000000000000002F /* Progression in Frameworks */,
+				AA000000000000000000002D /* SettingsFeature in Frameworks */,
+				AA000000000000000000002B /* StatsFeature in Frameworks */,
 				AA0000000000000000000029 /* DropFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -120,6 +130,11 @@
 				AA0000000000000000000013 /* Persistence */,
 				AA0000000000000000000024 /* ConnectFeature */,
 				AA0000000000000000000026 /* MergeCore */,
+				AA0000000000000000000032 /* Feedback */,
+				AA0000000000000000000030 /* Preferences */,
+				AA000000000000000000002E /* Progression */,
+				AA000000000000000000002C /* SettingsFeature */,
+				AA000000000000000000002A /* StatsFeature */,
 				AA0000000000000000000028 /* DropFeature */,
 			);
 			productName = MERGE2048;
@@ -461,6 +476,31 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
 			productName = DropFeature;
+		};
+		AA000000000000000000002A /* StatsFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
+			productName = StatsFeature;
+		};
+		AA000000000000000000002C /* SettingsFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
+			productName = SettingsFeature;
+		};
+		AA000000000000000000002E /* Progression */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
+			productName = Progression;
+		};
+		AA0000000000000000000030 /* Preferences */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
+			productName = Preferences;
+		};
+		AA0000000000000000000032 /* Feedback */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000010 /* XCLocalSwiftPackageReference "Packages/MergeKit" */;
+			productName = Feedback;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
