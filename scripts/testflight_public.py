@@ -197,6 +197,35 @@ def inspect_all():
                 print("    loc", at["locale"], "| support:", at.get("supportUrl"), "| marketing:", at.get("marketingUrl"))
 
 
+def submit_for_review(app_id):
+    ver = next(v for v in call("GET", f"/v1/apps/{app_id}/appStoreVersions?limit=5")["data"]
+               if v["attributes"]["versionString"] == "1.0")
+    print("Sürüm durumu:", ver["attributes"]["appStoreState"])
+    b = S.get(API + f"/v1/appStoreVersions/{ver['id']}/build").json().get("data")
+    if not b:
+        print("::error::Sürüme bağlı derleme yok"); sys.exit(1)
+    print("Derleme:", b["attributes"]["version"], "şifreleme:", b["attributes"].get("usesNonExemptEncryption"))
+    if b["attributes"].get("usesNonExemptEncryption") is None:
+        soft("PATCH", f"/v1/builds/{b['id']}", {"data": {"type": "builds", "id": b["id"],
+             "attributes": {"usesNonExemptEncryption": False}}})
+    open_subs = [x for x in call("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS")["data"]
+                 if x["attributes"]["state"] == "READY_FOR_REVIEW"]
+    if open_subs:
+        sub_id = open_subs[0]["id"]
+    else:
+        sub_id = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
+            "attributes": {"platform": "IOS"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]["id"]
+    items = call("GET", f"/v1/reviewSubmissions/{sub_id}/items")["data"]
+    if not items:
+        call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+            "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub_id}},
+                              "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    r = call("PATCH", f"/v1/reviewSubmissions/{sub_id}", {"data": {"type": "reviewSubmissions", "id": sub_id,
+             "attributes": {"submitted": True}}})
+    print("İncelemeye gönderildi:", r["data"]["attributes"]["state"])
+
+
 def main():
     mode = os.environ.get("MODE", "setup")
     if mode == "inspect":
@@ -214,6 +243,10 @@ def main():
 
     groups = call("GET", f"/v1/apps/{app_id}/betaGroups?limit=50")["data"]
     group = next((g for g in groups if g["attributes"]["name"] == GROUP_NAME), None)
+
+    if mode == "submit":
+        submit_for_review(app_id)
+        return
 
     if mode == "screenshots":
         upload_screenshots(app_id)
