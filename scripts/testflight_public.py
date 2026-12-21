@@ -91,6 +91,22 @@ def main():
                     print("  dil eklendi:", locale)
         return
 
+    if mode == "appstore-profile":
+        certs = call("GET", "/v1/certificates?limit=200")["data"]
+        dist = [c for c in certs if c["attributes"]["certificateType"] in ("DISTRIBUTION", "IOS_DISTRIBUTION")]
+        bids = call("GET", f"/v1/bundleIds?filter[identifier]={bundle}")["data"]
+        bundle_rid = next(b["id"] for b in bids if b["attributes"]["identifier"] == bundle)
+        name = "MERGE 2048 App Store"
+        for pr in call("GET", f"/v1/profiles?filter[name]={name}")["data"]:
+            call("DELETE", f"/v1/profiles/{pr['id']}")
+            print("Eski profil silindi")
+        pr = call("POST", "/v1/profiles", {"data": {"type": "profiles",
+             "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
+             "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_rid}},
+                               "certificates": {"data": [{"type": "certificates", "id": c["id"]} for c in dist]}}}})["data"]
+        print("App Store profil oluşturuldu:", pr["attributes"]["name"], pr["attributes"]["profileState"])
+        return
+
     if mode == "adhoc-profile":
         certs = call("GET", "/v1/certificates?limit=200")["data"]
         dist = [c for c in certs if c["attributes"]["certificateType"] in ("DISTRIBUTION", "IOS_DISTRIBUTION")]
