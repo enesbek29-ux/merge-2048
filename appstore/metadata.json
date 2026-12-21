@@ -1,0 +1,21 @@
+{
+  "copyright": "2026 Enes Ahmet Bekci",
+  "supportUrl": "https://enesbek29-ux.github.io/merge-2048/",
+  "privacy": {"en-US": "https://enesbek29-ux.github.io/merge-2048/privacy/", "tr": "https://enesbek29-ux.github.io/merge-2048/gizlilik/"},
+  "locales": {
+    "en-US": {
+      "name": "MERGE 2048: Puzzle",
+      "subtitle": "Classic, Connect & Drop merge",
+      "promotionalText": "Three ways to merge, one goal: reach 2048. Swipe in Classic, draw chains in Connect, stack falling blocks in Drop, then climb the Game Center leaderboards.",
+      "keywords": "2048,merge,puzzle,number,drop,connect,2248,brain,logic,tiles,offline,blocks,chain,math",
+      "description": "MERGE 2048 brings three number-merging puzzles together in one warm, clean, distraction-free app.\n\n• CLASSIC 2048: Swipe to slide every tile. Matching numbers merge. Plan ahead and reach 2048.\n• CONNECT 2248: Draw a path across matching neighbours in any of eight directions. Longer chains, bigger bonuses.\n• DROP MODE: Aim, drop and watch blocks roll into place. Matching blocks merge on contact and can trigger chain reactions. Keep the stack below the line.\n\nAlso inside:\n• Game Center leaderboards for every mode\n• Statistics for every mode, with your recent games on a chart\n• Achievements, from First Merge to Drop Legend\n• A daily goal and streak to keep you coming back\n• One-step undo, automatic save, pick up right where you left off\n• Warm, Dark and Midnight themes\n• Sound effects and haptics, both optional\n• VoiceOver, Dynamic Type and Reduce Motion support\n• Built for iPhone and iPad\n\nNo ads. No accounts. No tracking. Plays offline. Only your best scores go to Game Center, and only if you want them to."
+    },
+    "tr": {
+      "name": "MERGE 2048: Puzzle",
+      "subtitle": "3 modlu sayı birleştirme",
+      "promotionalText": "Birleştirmenin üç yolu, tek hedef: 2048. Klasik'te kaydır, Connect'te zincir çiz, Drop'ta düşen blokları diz ve Game Center sıralamalarında yüksel.",
+      "keywords": "2048,birleştir,bulmaca,sayı,zeka,mantık,blok,zincir,connect,drop,2248,çevrimdışı,oyun",
+      "description": "MERGE 2048, üç sayı birleştirme bulmacasını sıcak, sade ve dikkat dağıtmayan tek bir uygulamada buluşturur.\n\n• KLASİK 2048: Kaydır, tüm taşlar kaysın. Aynı sayılar birleşir. Önceden düşün ve 2048'e ulaş.\n• CONNECT 2248: Aynı sayıdaki komşu taşları sekiz yönde birbirine bağla. Zincir uzadıkça bonus büyür.\n• DROP MODU: Nişan al, bırak, blokların yerine yuvarlanışını izle. Aynı bloklar değince birleşir ve zincirleme birleşmeler başlatabilir. Yığını çizginin altında tut.\n\nAyrıca:\n• Her mod için Game Center sıralamaları\n• Her mod için istatistikler ve son oyunların grafiği\n• İlk Birleşme'den Drop Efsanesi'ne başarımlar\n• Günlük hedef ve seri\n• Tek adım geri alma, otomatik kayıt, kaldığın yerden devam\n• Sıcak, Koyu ve Gece temaları\n• İsteğe bağlı ses efektleri ve titreşim\n• VoiceOver, Dinamik Yazı ve Hareketi Azalt desteği\n• iPhone ve iPad için tasarlandı\n\nReklam yok. Hesap yok. Takip yok. Çevrimdışı oynanır. Yalnızca en iyi skorların, istersen, Game Center'a gider."
+    }
+  }
+}

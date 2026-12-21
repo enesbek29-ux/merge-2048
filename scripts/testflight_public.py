@@ -31,6 +31,110 @@ def call(method, path, body=None, ok=(200, 201, 204)):
     return r.json() if r.text else {}
 
 
+def soft(method, path, body=None):
+    r = S.request(method, API + path, json=body)
+    if r.status_code >= 300:
+        print(f"  ! {method} {path} -> {r.status_code}: {r.text[:1500]}")
+        return None
+    return r.json() if r.text else {}
+
+
+def metadata(app_id, bundle):
+    meta = json.load(open("appstore/metadata.json"))
+    # Uygulama içeriği hakları
+    soft("PATCH", f"/v1/apps/{app_id}", {"data": {"type": "apps", "id": app_id,
+         "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}})
+    # App Info: kategori + adlar, alt başlık, gizlilik linki
+    infos = call("GET", f"/v1/apps/{app_id}/appInfos")["data"]
+    info = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_FOR_SALE"), infos[0])
+    soft("PATCH", f"/v1/appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"], "relationships": {
+        "primaryCategory": {"data": {"type": "appCategories", "id": "GAMES"}},
+        "primarySubcategoryOne": {"data": {"type": "appCategories", "id": "GAMES_PUZZLE"}},
+        "primarySubcategoryTwo": {"data": {"type": "appCategories", "id": "GAMES_BOARD"}}}}})
+    print("Kategori: Oyunlar / Bulmaca, Masa")
+    ilocs = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"/v1/appInfos/{info['id']}/appInfoLocalizations")["data"]}
+    for loc, m in meta["locales"].items():
+        attrs = {"name": m["name"], "subtitle": m["subtitle"], "privacyPolicyUrl": meta["privacy"][loc]}
+        if loc in ilocs:
+            soft("PATCH", f"/v1/appInfoLocalizations/{ilocs[loc]}", {"data": {"type": "appInfoLocalizations", "id": ilocs[loc], "attributes": attrs}})
+        else:
+            attrs["locale"] = loc
+            soft("POST", "/v1/appInfoLocalizations", {"data": {"type": "appInfoLocalizations", "attributes": attrs,
+                 "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}})
+        print("App Info dili:", loc)
+    # Yaş sınırı: her şey "yok"
+    ard = soft("GET", f"/v1/appInfos/{info['id']}/ageRatingDeclaration")
+    if ard and ard.get("data"):
+        cur = ard["data"]["attributes"]
+        print("Yaş formu alanları:", sorted(cur.keys()))
+        attrs = {}
+        for k, v in cur.items():
+            if isinstance(v, bool) or k in ("gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat",
+                                             "userGeneratedContent", "advertising", "parentalControls", "ageAssurance",
+                                             "healthOrWellnessTopics", "seventeenPlus", "gunsOrOtherWeapons_bool"):
+                attrs[k] = False
+            elif k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"):
+                continue
+            else:
+                attrs[k] = "NONE"
+        soft("PATCH", f"/v1/ageRatingDeclarations/{ard['data']['id']}", {"data": {"type": "ageRatingDeclarations",
+             "id": ard["data"]["id"], "attributes": attrs}})
+        print("Yaş formu gönderildi")
+    # Sürüm 1.0
+    ver = next(v for v in call("GET", f"/v1/apps/{app_id}/appStoreVersions?limit=5")["data"]
+               if v["attributes"]["versionString"] == "1.0")
+    soft("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {"type": "appStoreVersions", "id": ver["id"],
+         "attributes": {"copyright": meta["copyright"], "releaseType": "AFTER_APPROVAL"}}})
+    vlocs = {l["attributes"]["locale"]: l["id"] for l in call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations")["data"]}
+    for loc, m in meta["locales"].items():
+        attrs = {"description": m["description"], "keywords": m["keywords"], "promotionalText": m["promotionalText"],
+                 "supportUrl": meta["supportUrl"], "marketingUrl": meta["supportUrl"]}
+        if loc in vlocs:
+            soft("PATCH", f"/v1/appStoreVersionLocalizations/{vlocs[loc]}", {"data": {"type": "appStoreVersionLocalizations", "id": vlocs[loc], "attributes": attrs}})
+        else:
+            attrs["locale"] = loc
+            soft("POST", "/v1/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations", "attributes": attrs,
+                 "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+        print("Sürüm dili:", loc)
+    # Derleme bağla (en yeni geçerli derleme)
+    b = call("GET", f"/v1/builds?filter[app]={app_id}&filter[processingState]=VALID&sort=-uploadedDate&limit=1")["data"][0]
+    soft("PATCH", f"/v1/appStoreVersions/{ver['id']}/relationships/build", {"data": {"type": "builds", "id": b["id"]}})
+    print("Derleme bağlandı:", b["attributes"]["version"])
+    # İnceleme iletişim bilgisi
+    rd = S.get(API + f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail")
+    attrs = {"contactFirstName": os.environ["CONTACT_FIRST"], "contactLastName": os.environ["CONTACT_LAST"],
+             "contactEmail": os.environ["CONTACT_EMAIL"], "contactPhone": os.environ.get("CONTACT_PHONE") or "+90 538 963 5067",
+             "demoAccountRequired": False,
+             "notes": "No sign-in is required. Game Center sign-in is optional and only used for leaderboards."}
+    if rd.status_code == 200 and rd.json().get("data"):
+        rid = rd.json()["data"]["id"]
+        soft("PATCH", f"/v1/appStoreReviewDetails/{rid}", {"data": {"type": "appStoreReviewDetails", "id": rid, "attributes": attrs}})
+    else:
+        soft("POST", "/v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": attrs,
+             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
+    print("İnceleme iletişim bilgisi tamam")
+    # Fiyat: ücretsiz
+    pts = soft("GET", f"/v1/apps/{app_id}/appPricePoints?filter[territory]=USA&limit=200")
+    if pts:
+        free = next((p for p in pts["data"] if p["attributes"]["customerPrice"] in ("0", "0.0", "0.00")), None)
+        if free:
+            r = soft("POST", "/v1/appPriceSchedules", {"data": {"type": "appPriceSchedules", "relationships": {
+                "app": {"data": {"type": "apps", "id": app_id}},
+                "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+                "manualPrices": {"data": [{"type": "appPrices", "id": "${price1}"}]}}},
+                "included": [{"type": "appPrices", "id": "${price1}", "attributes": {"startDate": None},
+                              "relationships": {"appPricePoint": {"data": {"type": "appPricePoints", "id": free["id"]}}}}]})
+            print("Fiyat: ücretsiz", "tamam" if r is not None else "hata")
+    # Satış bölgeleri: tümü
+    terrs = call("GET", "/v1/territories?limit=200")["data"]
+    r = soft("POST", "/v2/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True},
+         "relationships": {"app": {"data": {"type": "apps", "id": app_id}},
+                           "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": f"${{t{t['id']}}}"} for t in terrs]}}},
+         "included": [{"type": "territoryAvailabilities", "id": f"${{t{t['id']}}}", "attributes": {"available": True},
+                       "relationships": {"territory": {"data": {"type": "territories", "id": t["id"]}}}} for t in terrs]})
+    print("Bölgeler:", len(terrs), "tamam" if r is not None else "hata (zaten ayarlı olabilir)")
+
+
 def inspect_all():
     for a in call("GET", "/v1/apps?limit=50")["data"]:
         print("==", a["attributes"]["name"], a["attributes"]["bundleId"], a["attributes"]["primaryLocale"])
@@ -62,6 +166,10 @@ def main():
 
     groups = call("GET", f"/v1/apps/{app_id}/betaGroups?limit=50")["data"]
     group = next((g for g in groups if g["attributes"]["name"] == GROUP_NAME), None)
+
+    if mode == "metadata":
+        metadata(app_id, bundle)
+        return
 
     if mode == "gamecenter":
         # 1) Bundle ID'de Game Center yeteneği
