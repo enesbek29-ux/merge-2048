@@ -31,8 +31,25 @@ def call(method, path, body=None, ok=(200, 201, 204)):
     return r.json() if r.text else {}
 
 
+def inspect_all():
+    for a in call("GET", "/v1/apps?limit=50")["data"]:
+        print("==", a["attributes"]["name"], a["attributes"]["bundleId"], a["attributes"]["primaryLocale"])
+        for info in call("GET", f"/v1/apps/{a['id']}/appInfos")["data"]:
+            for l in call("GET", f"/v1/appInfos/{info['id']}/appInfoLocalizations")["data"]:
+                at = l["attributes"]
+                print("  info", at["locale"], "| privacy:", at.get("privacyPolicyUrl"), "| subtitle:", at.get("subtitle"))
+        for v in call("GET", f"/v1/apps/{a['id']}/appStoreVersions?limit=3")["data"]:
+            print("  version", v["attributes"]["versionString"], v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState"))
+            for l in call("GET", f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations")["data"]:
+                at = l["attributes"]
+                print("    loc", at["locale"], "| support:", at.get("supportUrl"), "| marketing:", at.get("marketingUrl"))
+
+
 def main():
     mode = os.environ.get("MODE", "setup")
+    if mode == "inspect":
+        inspect_all()
+        return
     bundle = os.environ["BUNDLE_ID"]
     app = call("GET", f"/v1/apps?filter[bundleId]={bundle}")["data"][0]
     app_id = app["id"]
