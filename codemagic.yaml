@@ -1,0 +1,54 @@
+# Codemagic: telefona doğrudan kurulum (Ad Hoc) ve TestFlight.
+# Codemagic → Team settings → Integrations → Developer Portal altındaki
+# App Store Connect API anahtarının adı aşağıdaki "app_store_connect" değeriyle aynı olmalı.
+workflows:
+  adhoc:
+    name: MERGE 2048 - Telefona kur (Ad Hoc)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.enesbekci.merge2048
+    scripts:
+      - name: İmza profillerini projeye uygula
+        script: xcode-project use-profiles
+      - name: IPA oluştur
+        script: |
+          xcode-project build-ipa \
+            --project "MERGE2048.xcodeproj" \
+            --scheme "MERGE2048" \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$(($BUILD_NUMBER + 100))"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+  testflight:
+    name: MERGE 2048 - TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.enesbekci.merge2048
+    scripts:
+      - name: İmza profillerini projeye uygula
+        script: xcode-project use-profiles
+      - name: IPA oluştur
+        script: |
+          xcode-project build-ipa \
+            --project "MERGE2048.xcodeproj" \
+            --scheme "MERGE2048" \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$(($BUILD_NUMBER + 100))"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
