@@ -46,6 +46,51 @@ def main():
     groups = call("GET", f"/v1/apps/{app_id}/betaGroups?limit=50")["data"]
     group = next((g for g in groups if g["attributes"]["name"] == GROUP_NAME), None)
 
+    if mode == "gamecenter":
+        # 1) Bundle ID'de Game Center yeteneği
+        bids = call("GET", f"/v1/bundleIds?filter[identifier]={bundle}&include=bundleIdCapabilities")
+        b = next(x for x in bids["data"] if x["attributes"]["identifier"] == bundle)
+        caps = [i["attributes"]["capabilityType"] for i in bids.get("included", []) if i["type"] == "bundleIdCapabilities"]
+        print("Yetenekler:", caps)
+        if "GAME_CENTER" not in caps:
+            call("POST", "/v1/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
+                 "attributes": {"capabilityType": "GAME_CENTER"},
+                 "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": b["id"]}}}}}, ok=(201, 409))
+            print("Game Center yeteneği eklendi")
+        # 2) Uygulamanın Game Center kaydı
+        r = S.get(API + f"/v1/apps/{app_id}/gameCenterDetail")
+        if r.status_code == 200 and r.json().get("data"):
+            gcd = r.json()["data"]["id"]
+        else:
+            gcd = call("POST", "/v1/gameCenterDetails", {"data": {"type": "gameCenterDetails",
+                  "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]["id"]
+        print("Game Center kaydı:", gcd)
+        existing = {l["attributes"]["vendorIdentifier"]: l["id"] for l in
+                    call("GET", f"/v1/gameCenterDetails/{gcd}/gameCenterLeaderboards?limit=50")["data"]}
+        names = {"classic": ("Classic 2048", "Klasik 2048"), "connect": ("Connect 2248", "Connect 2248"),
+                 "drop": ("Drop Mode", "Drop Modu")}
+        for game, (en, tr) in names.items():
+            vid = f"merge2048.{game}.best"
+            if vid in existing:
+                lid = existing[vid]
+                print("Var:", vid)
+            else:
+                lid = call("POST", "/v1/gameCenterLeaderboards", {"data": {"type": "gameCenterLeaderboards",
+                      "attributes": {"defaultFormatter": "INTEGER", "referenceName": f"{en} Best Score",
+                                     "vendorIdentifier": vid, "submissionType": "BEST_SCORE", "scoreSortType": "DESC"},
+                      "relationships": {"gameCenterDetail": {"data": {"type": "gameCenterDetails", "id": gcd}}}}})["data"]["id"]
+                print("Oluşturuldu:", vid)
+            locs = {l["attributes"]["locale"] for l in
+                    call("GET", f"/v1/gameCenterLeaderboards/{lid}/localizations")["data"]}
+            for locale, name in (("en-US", en), ("tr", tr)):
+                if locale not in locs:
+                    call("POST", "/v1/gameCenterLeaderboardLocalizations", {"data": {"type": "gameCenterLeaderboardLocalizations",
+                         "attributes": {"locale": locale, "name": name, "formatterSuffix": " pts" if locale == "en-US" else " puan",
+                                        "formatterSuffixSingular": " pt" if locale == "en-US" else " puan"},
+                         "relationships": {"gameCenterLeaderboard": {"data": {"type": "gameCenterLeaderboards", "id": lid}}}}})
+                    print("  dil eklendi:", locale)
+        return
+
     if mode == "adhoc-profile":
         certs = call("GET", "/v1/certificates?limit=200")["data"]
         dist = [c for c in certs if c["attributes"]["certificateType"] in ("DISTRIBUTION", "IOS_DISTRIBUTION")]
