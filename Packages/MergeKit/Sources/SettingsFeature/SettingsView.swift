@@ -45,6 +45,10 @@ public struct SettingsView: View {
                         Label("Haptics", systemImage: "iphone.radiowaves.left.and.right")
                     }
                     .accessibilityIdentifier("settings.haptics")
+                    Toggle(isOn: $settings.gameCenterEnabled) {
+                        Label("Game Center Leaderboards", systemImage: "list.number")
+                    }
+                    .accessibilityIdentifier("settings.gameCenter")
                 } header: {
                     Text("Game")
                 }

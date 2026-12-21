@@ -29,6 +29,7 @@ var products: [Product] = [
     .library(name: "Progression", targets: ["Progression"]),
     .library(name: "Preferences", targets: ["Preferences"]),
     .library(name: "Feedback", targets: ["Feedback"]),
+    .library(name: "Leaderboards", targets: ["Leaderboards"]),
 ]
 
 var targets: [Target] = [
@@ -40,6 +41,7 @@ var targets: [Target] = [
     .target(name: "Progression", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
     .target(name: "Preferences", swiftSettings: swiftSettings),
     .target(name: "Feedback", dependencies: ["MergeCore", "Preferences"], swiftSettings: swiftSettings),
+    .target(name: "Leaderboards", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
 
     .testTarget(name: "MergeCoreTests", dependencies: ["MergeCore"], swiftSettings: swiftSettings),
     .testTarget(name: "ClassicEngineTests", dependencies: ["ClassicEngine"], swiftSettings: swiftSettings),
@@ -49,6 +51,7 @@ var targets: [Target] = [
     .testTarget(name: "ProgressionTests", dependencies: ["Progression", "MergeCore"], swiftSettings: swiftSettings),
     .testTarget(name: "PreferencesTests", dependencies: ["Preferences"], swiftSettings: swiftSettings),
     .testTarget(name: "FeedbackTests", dependencies: ["Feedback", "MergeCore"], swiftSettings: swiftSettings),
+    .testTarget(name: "LeaderboardsTests", dependencies: ["Leaderboards", "MergeCore"], swiftSettings: swiftSettings),
 ]
 
 // MARK: - Yalnızca Apple platformlarında derlenen hedefler (SwiftUI / SwiftData)

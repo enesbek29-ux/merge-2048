@@ -158,6 +158,16 @@
                ReferencedContainer = "container:Packages/MergeKit">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "LeaderboardsTests"
+               BuildableName = "LeaderboardsTests"
+               BlueprintName = "LeaderboardsTests"
+               ReferencedContainer = "container:Packages/MergeKit">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

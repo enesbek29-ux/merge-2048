@@ -1220,6 +1220,96 @@
           }
         }
       }
+    },
+    "Game Center Leaderboards": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center Sıralamaları"
+          }
+        }
+      }
+    },
+    "Leaderboards": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıralamalar"
+          }
+        }
+      }
+    },
+    "Compare your best scores worldwide": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iyi skorlarını dünyayla karşılaştır"
+          }
+        }
+      }
+    },
+    "Sign in to Game Center to compete": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarışmak için Game Center'a giriş yap"
+          }
+        }
+      }
+    },
+    "Sign in to Game Center": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center'a giriş yap"
+          }
+        }
+      }
+    },
+    "Open the Settings app, tap Game Center and sign in with your Apple Account. Your best scores will then appear on the leaderboards.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar uygulamasını aç, Game Center'a dokun ve Apple Hesabınla giriş yap. En iyi skorların bundan sonra sıralamalarda görünür."
+          }
+        }
+      }
+    },
+    "MERGE 2048 works offline. It has no ads, no accounts of its own, no analytics and no tracking.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MERGE 2048 çevrimdışı çalışır. Reklam, kendine ait hesap, analiz ve takip içermez."
+          }
+        }
+      }
+    },
+    "Your games, statistics and settings are stored only on this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyunların, istatistiklerin ve ayarların yalnızca bu cihazda saklanır."
+          }
+        }
+      }
+    },
+    "If you are signed in to Game Center, your best score in each mode is sent to Apple's Game Center so it can appear on the leaderboards. You can turn this off in Settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game Center'a giriş yaptıysan, her moddaki en iyi skorun sıralamalarda görünmesi için Apple'ın Game Center'ına gönderilir. Bunu Ayarlar'dan kapatabilirsin."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

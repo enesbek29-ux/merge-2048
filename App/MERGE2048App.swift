@@ -10,6 +10,7 @@ struct MERGE2048App: App {
             RootView()
                 .environment(environment)
                 .themed(by: environment.settings)
+                .task { environment.startGameCenter() }
         }
     }
 }

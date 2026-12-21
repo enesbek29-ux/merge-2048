@@ -1,4 +1,5 @@
 import DesignSystem
+import Leaderboards
 import MergeCore
 import Progression
 import SwiftUI
@@ -9,6 +10,8 @@ struct HomeView: View {
     let showStatistics: () -> Void
 
     @Environment(AppEnvironment.self) private var environment
+    @State private var showingLeaderboards = false
+    @State private var showingSignInHint = false
 
     var body: some View {
         NavigationStack {
@@ -23,6 +26,9 @@ struct HomeView: View {
                     }
                     quickPlay
                     achievementsRow
+                    if environment.settings.gameCenterEnabled {
+                        leaderboardsRow
+                    }
                 }
                 .frame(maxWidth: 520)
                 .padding(.horizontal, Spacing.m)
@@ -31,6 +37,15 @@ struct HomeView: View {
             }
             .background(MergeBackground())
             .toolbar(.hidden, for: .navigationBar)
+            .fullScreenCover(isPresented: $showingLeaderboards) {
+                LeaderboardView { showingLeaderboards = false }
+                    .ignoresSafeArea()
+            }
+            .alert("Sign in to Game Center", isPresented: $showingSignInHint) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Open the Settings app, tap Game Center and sign in with your Apple Account. Your best scores will then appear on the leaderboards.")
+            }
         }
     }
 
@@ -106,6 +121,45 @@ struct HomeView: View {
         }
         .buttonStyle(PressableButtonStyle())
         .accessibilityIdentifier("home.achievements")
+    }
+}
+
+extension HomeView {
+    /// Game Center sıralamaları. Girişli değilse nasıl giriş yapılacağını anlatır.
+    var leaderboardsRow: some View {
+        Button {
+            if environment.isGameCenterReady {
+                showingLeaderboards = true
+            } else {
+                showingSignInHint = true
+            }
+        } label: {
+            HStack(spacing: Spacing.s) {
+                Image(systemName: "list.number")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(MergeColor.accent)
+                    .frame(width: 40, height: 40)
+                    .background(MergeColor.accent.opacity(0.15), in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Leaderboards")
+                        .font(MergeFont.headline)
+                        .foregroundStyle(MergeColor.textPrimary)
+                    Text(environment.isGameCenterReady
+                         ? "Compare your best scores worldwide"
+                         : "Sign in to Game Center to compete")
+                        .font(MergeFont.caption)
+                        .foregroundStyle(MergeColor.textSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(MergeColor.textSecondary)
+            }
+            .padding(Spacing.m)
+            .background(MergeColor.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityIdentifier("home.leaderboards")
     }
 }
 

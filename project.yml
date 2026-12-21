@@ -31,6 +31,8 @@ targets:
       - package: MergeKit
         product: MergeCore
       - package: MergeKit
+        product: Leaderboards
+      - package: MergeKit
         product: Feedback
       - package: MergeKit
         product: Preferences
@@ -45,6 +47,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.enesbekci.merge2048
+        CODE_SIGN_ENTITLEMENTS: Config/MERGE2048.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/Info.plist

@@ -85,8 +85,9 @@ public struct PrivacyView: View {
                 Label("No data collected", systemImage: "checkmark.shield.fill")
                     .font(MergeFont.headline)
                     .foregroundStyle(MergeColor.accentSecondary)
-                Text("MERGE 2048 works completely offline. It has no ads, no accounts, no analytics and no tracking.")
-                Text("Your games, scores, statistics and settings are stored only on this device. Nothing is sent anywhere.")
+                Text("MERGE 2048 works offline. It has no ads, no accounts of its own, no analytics and no tracking.")
+                Text("Your games, statistics and settings are stored only on this device.")
+                Text("If you are signed in to Game Center, your best score in each mode is sent to Apple's Game Center so it can appear on the leaderboards. You can turn this off in Settings.")
                 Text("Deleting the app removes all of its data.")
             }
             .font(MergeFont.body)

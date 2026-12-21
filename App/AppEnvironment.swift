@@ -1,5 +1,6 @@
 import Foundation
 import Feedback
+import Leaderboards
 import MergeCore
 import Observation
 import Persistence
@@ -16,16 +17,22 @@ final class AppEnvironment {
     let achievements: AchievementCenter
     let dailyGoal: DailyGoalTracker
     let feedback: FeedbackCenter
+    let leaderboards: LeaderboardCenter
+    private let gameKit: GameKitReporter?
+
+    /// Game Center girişi tamamlandı mı? (Ana sayfadaki sıralama kartı bunu izler.)
+    private(set) var isGameCenterReady = false
 
     /// Oyun olaylarını dinleyen servisler; her oyun ViewModel'ine verilir.
-    var observers: [any GameEventObserver] { [achievements, dailyGoal, feedback] }
+    var observers: [any GameEventObserver] { [achievements, dailyGoal, feedback, leaderboards] }
 
     init(
         snapshots: SnapshotStore,
         records: any RecordStoring,
         settings: AppSettings,
         achievements: AchievementCenter,
-        dailyGoal: DailyGoalTracker
+        dailyGoal: DailyGoalTracker,
+        useGameCenter: Bool = true
     ) {
         self.snapshots = snapshots
         self.records = records
@@ -33,6 +40,22 @@ final class AppEnvironment {
         self.achievements = achievements
         self.dailyGoal = dailyGoal
         self.feedback = FeedbackCenter(settings: settings)
+        let gameKit = useGameCenter ? GameKitReporter() : nil
+        self.gameKit = gameKit
+        self.leaderboards = LeaderboardCenter(
+            reporter: gameKit ?? OfflineReporter(),
+            isEnabled: { [settings] in settings.gameCenterEnabled }
+        )
+    }
+
+    /// Açılışta bir kez çağrılır. Kullanıcı Ayarlar'dan kapattıysa giriş istenmez.
+    func startGameCenter() {
+        guard let gameKit, settings.gameCenterEnabled else { return }
+        gameKit.authenticate { [weak self] in
+            guard let self else { return }
+            self.isGameCenterReady = gameKit.isAuthenticated
+            Task { await self.leaderboards.flush() }
+        }
     }
 
     static func live() -> AppEnvironment {
@@ -51,7 +74,8 @@ final class AppEnvironment {
                 records: InMemoryRecordStore(),
                 settings: AppSettings(defaults: defaults),
                 achievements: AchievementCenter(directory: progress),
-                dailyGoal: DailyGoalTracker(directory: progress)
+                dailyGoal: DailyGoalTracker(directory: progress),
+                useGameCenter: false
             )
         }
 

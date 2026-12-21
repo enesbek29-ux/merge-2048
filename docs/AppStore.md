@@ -74,7 +74,7 @@ Reklam yok. Hesap yok. Takip yok. Tamamen çevrimdışı çalışır. İlerlemen
 **Yenilikler:** İlk sürüm.
 
 ## Gizlilik politikası metni (web sayfasına koymak için)
-MERGE 2048 hiçbir kişisel veri toplamaz, saklamaz veya paylaşmaz. Uygulama internete bağlanmaz; reklam, analiz ve takip araçları içermez. Oyun kayıtları, skorlar, istatistikler ve ayarlar yalnızca cihazınızda tutulur ve uygulama silindiğinde kaldırılır.
+MERGE 2048 kendi sunucusu olmayan, hesap istemeyen bir oyundur; reklam, analiz ve takip araçları içermez. Oyun kayıtları, istatistikler ve ayarlar yalnızca cihazınızda tutulur ve uygulama silindiğinde kaldırılır. Game Center'a giriş yaptıysanız, her moddaki en iyi skorunuz sıralamalarda görünmesi için Apple Game Center'a gönderilir; bunu uygulama ayarlarından kapatabilirsiniz. Game Center verileri Apple'ın gizlilik politikasına tabidir.
 
 ## Yayın öncesi yapılacaklar (Apple hesabı gerekir)
 1. Apple Developer Program üyeliği (yıllık 99 USD).
