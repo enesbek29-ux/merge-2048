@@ -1,0 +1,41 @@
+name: TestFlight açık link
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "setup ya da status"
+        default: status
+      contact_phone:
+        description: "Beta inceleme iletişim telefonu (+90 ...)"
+        default: ""
+
+jobs:
+  public-link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - name: Anahtarı yerleştir
+        env:
+          P8_RAW: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          BODY=$(printf '%s' "$P8_RAW" | sed -e 's/-----BEGIN PRIVATE KEY-----//' -e 's/-----END PRIVATE KEY-----//' | tr -d '[:space:]')
+          { echo "-----BEGIN PRIVATE KEY-----"; printf '%s' "$BODY" | fold -w 64; echo; echo "-----END PRIVATE KEY-----"; } > "$RUNNER_TEMP/key.p8"
+      - name: App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ runner.temp }}/key.p8
+          BUNDLE_ID: com.enesbekci.merge2048
+          MODE: ${{ inputs.mode }}
+          CONTACT_FIRST: Enes Ahmet
+          CONTACT_LAST: Bekci
+          CONTACT_EMAIL: enesbek28@gmail.com
+          CONTACT_PHONE: ${{ inputs.contact_phone }}
+        run: |
+          export ASC_KEY_ID=$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')
+          export ASC_ISSUER_ID=$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')
+          python3 scripts/testflight_public.py
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"
