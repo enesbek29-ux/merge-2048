@@ -47,6 +47,11 @@ def main():
     group = next((g for g in groups if g["attributes"]["name"] == GROUP_NAME), None)
 
     if mode == "status":
+        print("Derleme:", json.dumps(build["attributes"], ensure_ascii=False))
+        print("Beta detay:", json.dumps(call("GET", f"/v1/builds/{bid}/buildBetaDetail")["data"]["attributes"]))
+        for l in call("GET", f"/v1/apps/{app_id}/betaAppLocalizations")["data"]:
+            print("Beta yerel:", json.dumps(l["attributes"], ensure_ascii=False))
+        print("Uygulama:", json.dumps(app["attributes"], ensure_ascii=False))
         sub = call("GET", f"/v1/builds/{bid}/betaAppReviewSubmission", ok=(200, 404))
         state = (sub.get("data") or {}).get("attributes", {}).get("betaReviewState") if sub else None
         print("Beta inceleme durumu:", state)
