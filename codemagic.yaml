@@ -1,13 +1,13 @@
 # Codemagic: telefona doğrudan kurulum (Ad Hoc) ve TestFlight.
 # Codemagic → Team settings → Integrations → Developer Portal altındaki
-# App Store Connect API anahtarının adı aşağıdaki "app_store_connect" değeriyle aynı olmalı.
+# App Store Connect API anahtarının adı aşağıdaki "app_store_connect" değeriyle aynı olmalı (şu an: denge).
 workflows:
   adhoc:
     name: MERGE 2048 - Telefona kur (Ad Hoc)
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
-      app_store_connect: codemagic
+      app_store_connect: denge
     environment:
       xcode: latest
       ios_signing:
@@ -31,7 +31,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
-      app_store_connect: codemagic
+      app_store_connect: denge
     environment:
       xcode: latest
       ios_signing:
