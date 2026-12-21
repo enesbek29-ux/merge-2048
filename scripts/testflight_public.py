@@ -46,6 +46,32 @@ def main():
     groups = call("GET", f"/v1/apps/{app_id}/betaGroups?limit=50")["data"]
     group = next((g for g in groups if g["attributes"]["name"] == GROUP_NAME), None)
 
+    if mode == "adhoc-profile":
+        certs = call("GET", "/v1/certificates?limit=200")["data"]
+        dist = [c for c in certs if c["attributes"]["certificateType"] in ("DISTRIBUTION", "IOS_DISTRIBUTION")]
+        for c in certs:
+            a = c["attributes"]
+            print("Sertifika:", a["certificateType"], a.get("displayName"), a.get("expirationDate"))
+        devs = call("GET", "/v1/devices?limit=200")["data"]
+        ios = [d for d in devs if d["attributes"]["platform"] == "IOS" and d["attributes"]["status"] == "ENABLED"]
+        for d in ios:
+            print("Cihaz:", d["attributes"]["name"], d["attributes"]["deviceClass"])
+        bids = call("GET", f"/v1/bundleIds?filter[identifier]={bundle}")["data"]
+        bundle_rid = next(b["id"] for b in bids if b["attributes"]["identifier"] == bundle)
+        name = "MERGE 2048 Ad Hoc"
+        for pr in call("GET", f"/v1/profiles?filter[name]={name}")["data"]:
+            call("DELETE", f"/v1/profiles/{pr['id']}")
+            print("Eski profil silindi")
+        if not dist or not ios:
+            print("::error::Dağıtım sertifikası ya da kayıtlı cihaz yok"); sys.exit(1)
+        pr = call("POST", "/v1/profiles", {"data": {"type": "profiles",
+             "attributes": {"name": name, "profileType": "IOS_APP_ADHOC"},
+             "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_rid}},
+                               "certificates": {"data": [{"type": "certificates", "id": c["id"]} for c in dist]},
+                               "devices": {"data": [{"type": "devices", "id": d["id"]} for d in ios]}}}})["data"]
+        print("Ad Hoc profil oluşturuldu:", pr["attributes"]["name"], pr["attributes"]["profileState"])
+        return
+
     if mode == "status":
         print("Derleme:", json.dumps(build["attributes"], ensure_ascii=False))
         print("Beta detay:", json.dumps(call("GET", f"/v1/builds/{bid}/buildBetaDetail")["data"]["attributes"]))

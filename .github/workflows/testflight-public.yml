@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "setup ya da status"
+        description: "setup, status ya da adhoc-profile"
         default: status
       contact_phone:
         description: "Beta inceleme iletişim telefonu (+90 ...)"
