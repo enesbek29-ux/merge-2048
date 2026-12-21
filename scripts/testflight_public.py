@@ -67,18 +67,25 @@ def metadata(app_id, bundle):
     if ard and ard.get("data"):
         cur = ard["data"]["attributes"]
         print("Yaş formu alanları:", sorted(cur.keys()))
-        attrs = {}
-        for k, v in cur.items():
-            if isinstance(v, bool) or k in ("gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat",
-                                             "userGeneratedContent", "advertising", "parentalControls", "ageAssurance",
-                                             "healthOrWellnessTopics", "seventeenPlus", "gunsOrOtherWeapons_bool"):
-                attrs[k] = False
-            elif k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"):
-                continue
-            else:
-                attrs[k] = "NONE"
-        soft("PATCH", f"/v1/ageRatingDeclarations/{ard['data']['id']}", {"data": {"type": "ageRatingDeclarations",
-             "id": ard["data"]["id"], "attributes": attrs}})
+        skip = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride",
+                "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"}
+        attrs = {k: (False if isinstance(v, bool) else "NONE") for k, v in cur.items() if k not in skip}
+        for _ in range(4):
+            r = S.patch(API + f"/v1/ageRatingDeclarations/{ard['data']['id']}", json={"data": {
+                "type": "ageRatingDeclarations", "id": ard["data"]["id"], "attributes": attrs}})
+            if r.status_code < 300:
+                break
+            flipped = 0
+            for e in r.json().get("errors", []):
+                k = e.get("source", {}).get("pointer", "").rsplit("/", 1)[-1]
+                if k in attrs and "BOOLEAN" in e.get("detail", ""):
+                    attrs[k] = False; flipped += 1
+                elif k in attrs and "STRING" in e.get("detail", "") and "Expected a STRING" in e.get("detail", ""):
+                    attrs[k] = "NONE"; flipped += 1
+            if not flipped:
+                print("  ! yaş formu:", r.text[:1500]); break
+        else:
+            print("  ! yaş formu tamamlanamadı")
         print("Yaş formu gönderildi")
     # Sürüm 1.0
     ver = next(v for v in call("GET", f"/v1/apps/{app_id}/appStoreVersions?limit=5")["data"]
