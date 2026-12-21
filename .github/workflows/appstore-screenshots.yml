@@ -20,6 +20,7 @@ jobs:
           sudo xcode-select -s "$XCODE"
       - name: Görüntüleri al
         run: |
+          set +e +o pipefail
           mkdir -p out
           pick() {
             xcrun simctl list devices available -j | python3 -c '
@@ -61,6 +62,7 @@ jobs:
             done
           done
           find out -name "*.png" | sort
+          test -n "$(find out -name '*.png')"
       - name: appstore-screenshots dalına yaz
         run: |
           cd out
