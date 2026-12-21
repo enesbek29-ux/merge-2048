@@ -142,6 +142,47 @@ def metadata(app_id, bundle):
     print("Bölgeler:", len(terrs), "tamam" if r is not None else "hata (zaten ayarlı olabilir)")
 
 
+def upload_screenshots(app_id):
+    import glob, hashlib
+    ver = next(v for v in call("GET", f"/v1/apps/{app_id}/appStoreVersions?limit=5")["data"]
+               if v["attributes"]["versionString"] == "1.0")
+    vlocs = {l["attributes"]["locale"]: l["id"] for l in
+             call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations")["data"]}
+    kinds = {"iphone": "APP_IPHONE_67", "ipad": "APP_IPAD_PRO_3GEN_129"}
+    folder_locale = {"en": "en-US", "tr": "tr"}
+    for lang, loc in folder_locale.items():
+        if loc not in vlocs:
+            continue
+        sets = {x["attributes"]["screenshotDisplayType"]: x["id"] for x in
+                call("GET", f"/v1/appStoreVersionLocalizations/{vlocs[loc]}/appScreenshotSets")["data"]}
+        for kind, dtype in kinds.items():
+            files = sorted(glob.glob(f"appstore/screenshots/{lang}/{kind}/*.png"))[:10]
+            if not files:
+                continue
+            if dtype in sets:
+                for old in call("GET", f"/v1/appScreenshotSets/{sets[dtype]}/appScreenshots")["data"]:
+                    call("DELETE", f"/v1/appScreenshots/{old['id']}")
+                set_id = sets[dtype]
+            else:
+                set_id = call("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
+                    "attributes": {"screenshotDisplayType": dtype},
+                    "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": vlocs[loc]}}}}})["data"]["id"]
+            for f in files:
+                data = open(f, "rb").read()
+                shot = call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots",
+                    "attributes": {"fileName": os.path.basename(f), "fileSize": len(data)},
+                    "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": set_id}}}}})["data"]
+                for op in shot["attributes"]["uploadOperations"]:
+                    chunk = data[op["offset"]: op["offset"] + op["length"]]
+                    headers = {h["name"]: h["value"] for h in op.get("requestHeaders", [])}
+                    r = requests.request(op["method"], op["url"], data=chunk, headers=headers)
+                    if r.status_code >= 300:
+                        print("::error::parça yüklenemedi", r.status_code, r.text[:300]); sys.exit(1)
+                call("PATCH", f"/v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"],
+                    "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+                print("Yüklendi:", loc, kind, os.path.basename(f))
+
+
 def inspect_all():
     for a in call("GET", "/v1/apps?limit=50")["data"]:
         print("==", a["attributes"]["name"], a["attributes"]["bundleId"], a["attributes"]["primaryLocale"])
@@ -173,6 +214,10 @@ def main():
 
     groups = call("GET", f"/v1/apps/{app_id}/betaGroups?limit=50")["data"]
     group = next((g for g in groups if g["attributes"]["name"] == GROUP_NAME), None)
+
+    if mode == "screenshots":
+        upload_screenshots(app_id)
+        return
 
     if mode == "metadata":
         metadata(app_id, bundle)
